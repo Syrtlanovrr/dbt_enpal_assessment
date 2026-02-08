@@ -8,7 +8,7 @@ version: '1.0.0'
 # This setting configures which "profile" dbt uses for this project.
 profile: 'enpal_assessment_project'
 
-# These configurations specify where dbt should look for different types of files.
+# These configurations   specify where dbt should look for different types of files.
 # The `model-paths` config, for example, states that models in this project can be
 # found in the "models/" directory. You probably won't need to change these!
 model-paths: ["models"]
@@ -32,5 +32,24 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   enpal_assessment_project:
     # Config indicated by + and applies to all files under models/example/
-    +schema: pipedrive_analytics
-    +materialized: table
+    staging:
+      +materialized: view 
+      +schema: staging
+    intermediate:
+      +materialized: view 
+      +schema: intermediate
+      dim:
+        +materialized: table
+      sales:
+        +metarialized: view
+    reporting:
+      +materialized: table 
+      +schema: reporting
+      dim:
+        +materialized: table
+      sales:
+        +metarialized: table
+
+
+vars:
+  dbt_date:time_zone: 'Europe/Belgrade'

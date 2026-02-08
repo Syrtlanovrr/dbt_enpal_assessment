@@ -1,0 +1,53 @@
+{{ config(materialized='table') }}
+
+with raw_data as (
+    select * from {{ source('csv','fields') }}
+),
+
+
+filtered_fields as (
+    select
+        id::int as field_id,
+        field_key,
+        name as field_name,
+        case when substring(field_value_options::text,1,2) = '[{' then  field_value_options::jsonb
+             else null
+        end  as options_json
+    from raw_data
+    where id is not null 
+        and field_key is not null
+),
+
+expanded_options_preparation as (
+    select
+        field_id,
+        field_key,
+        field_name,
+        jsonb_array_elements(options_json) as option_row
+    from filtered_fields
+),
+
+expanded_options as (
+    select
+        field_id,
+        field_key,
+        field_name,
+        option_row,
+        (option_row->>'id') as option_id_raw
+    from expanded_options_preparation
+),
+
+staged as (
+select
+    {{ dbt_utils.generate_surrogate_key(['cast(field_id as text)', 'option_id_raw']) }} as option_unique_id,
+    field_id,
+    field_key,
+    field_name,
+    option_id_raw::int as option_id,
+    cast((option_row->>'label') as varchar) as option_name
+from expanded_options
+)
+
+
+Select *
+from staged

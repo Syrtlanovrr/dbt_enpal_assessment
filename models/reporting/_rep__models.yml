@@ -1,0 +1,104 @@
+version: 2
+
+models:
+  - name: rep_sales_funnel_monthly
+    description: 'Monthly Sales report for counting deals on different funnel stages'
+    columns: 
+      - name: month
+        description: 'Year and month when deal was on funnel stage' 
+      - name: kpi_name
+        description: 'Name of the KPI used in Sales department for funnel analysis'
+      - name: funnel_step
+        description: 'Sequence number of funnel stage'
+      - name: deals_count
+        description: 'Count of deals that were on the stage during the month' 
+  - name: fct__deal_users_history
+    description: 'History about users who owned the deal during deal lifetime'
+    columns:
+      - name: deal_id
+        description: 'Deal identificator'
+      - name: owner_user_id
+        description: 'Owner identificator'
+      - name: owner_name
+        description: 'Owner name'
+      - name: owner_email
+        description: 'Owner e-mail'
+      - name: date_from
+        description: 'Date since owner was in charge'
+      - name: date_to
+        description: 'Date until owner was in charge'
+      - name: is_actual_owner
+        description: 'Flag - last owner of the deal'
+  - name: fct__deal_stages_history
+    description: 'Deal history by stage'
+    columns: 
+      - name: deal_id
+        description: 'Deal identificator'
+      - name: stage_name
+        description: 'Name of the stage of deal life'
+      - name: stage_date_from
+        description: 'Start date of the stage'
+      - name: stage_date_to
+        description: 'End date of the stage'
+      - name: is_actual_stage
+        description: 'Flag - last stage of the deal'
+  - name: fct__deal_activities_history
+    description: 'History of activities on deals'
+    columns: 
+      - name: deal_id
+        description: 'Deal identificator'
+      - name: activity_id
+        description: 'Activity identificator'
+      - name: activity_is_done_flag
+        description: 'Flag - is activity finished'
+      - name: activity_type
+        description: 'Type of activity'
+      - name: activity_type_name
+        description: 'Name of activity'
+      - name: activity_type_is_active_flag
+        description: 'Flag - is the activity is active in the CRM system'
+      - name: activity_owner_id
+        description: 'Owner id who worked on the activity'
+      - name: activity_owner_name
+        description: 'Name of the owner who worked on the activity'
+      - name: activity_owner_email
+        description: 'E-mail of the owner who worked on the activity'
+  - name: dim__users
+    description: 'List of users'
+    columns: 
+      - name: user_id
+        description: 'User-Owner identificator'     
+      - name: user_name
+        description: 'User-Owner name' 
+      - name: user_email
+        description: 'User-Owner e-mail' 
+      - name: last_modified
+        description: 'User-Owner last modification date' 
+  - name: dim__deal_created_lost
+    description: 'History of deal dates of creation and lost'
+    columns: 
+      - name: deal_id
+        description: 'Deal identificator'
+      - name: deal_date_created
+        description: 'Date when the deal was created'
+      - name: is_deal_lost
+        description: 'Flag - is the deal in lost status'
+      - name: deal_date_lost
+        description: 'Date when the deal was lost'
+      - name: deal_lost_name
+        description: 'Reason of lost'
+      - name: deal_lost_last_stage_id
+        description: 'Last stage id of the deal before lost'
+      - name: deal_lost_last_stage_name
+        description: 'Last stage name of the deal before lost'
+  - name: dim__calendar
+    description: 'Auto-generated calendar'
+    columns:
+      - name: date_day
+      - name: year_number
+      - name: month_of_year
+      - name: month_name
+      - name: day_of_month
+      - name: day_of_week
+      - name: day_of_week_name
+      - name: week_of_year
