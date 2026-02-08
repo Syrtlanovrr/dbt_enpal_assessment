@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_crm__deal_users_filtered
+    description: 'Deal changes joined users table. Took only assignings of an owner to a deal. Calculate SCD2 history of users connected to deals'
+  - name: int_crm__deal_stages_filtered
+    description: 'SCD2 history for deals beeing on stages from-to date'
+  - name: int_crm__deal_created_lost_filtered
+    description: 'History of deals - when was created, when was lost (if was), last stage before lost calc'
+  - name: int_crm__deal_changes_joined_fields
+    description: 'Join deal changes to fileds table wich adding values - stage id, stage name, lost_reason_id, lost_reason_name'
+  - name: int_crm__activity_joined_activity_types
+    description: 'Activities table joined to activity types - added name of activity type, owner who has worked on the activity'  
+  - name: int_crm__users
+    description: 'List of users as is from the source'
+  - name: int_dbt__calendar
+    description: 'Generated table, calogica/dbt_date for making calendar from 01.01.2024 to 31.12.2026'

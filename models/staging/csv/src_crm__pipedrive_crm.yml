@@ -1,0 +1,125 @@
+version: 2
+
+sources:
+  - name: csv
+    database: postgres
+    schema: public
+    tables:
+      - name: activity
+        description: "Fact table of Sales activities"
+        columns:
+          - name: activity_id
+            description: "Activity unique id"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: type
+            description: "Type of sales activity in written description"
+          - name: assigned_to_user
+            description: "Link to User Id, who made this sale activity"
+          - name: deal_id
+            description: "Deal identificator"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: done
+            description: "Flag. Activity is finished - True/False"
+          - name: due_to
+            description: "UTC datetime when activity is done"
+      - name: activity_types
+        description: "List of activity types"
+        columns:
+          - name: id
+            description: "Activity type identificator"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: name
+            description: "Activity type name"
+          - name: active
+            description: "Is active flag - Yes/No"
+          - name: type
+            description: "Type of activity"
+      - name: deal_changes
+        description: "Deal parametrs changes. Fact table"
+        columns:
+          - name: deal_id
+            description: "Deal identificator"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: change_time
+            description: "SQL type date and time of change"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: changed_field_key
+            description: "What deal parametr (field key) was changed"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: new_value
+            description: "New value for changes deal parametr"
+            tests:
+              - not_null:
+                  severity: warn
+      - name: fields
+        description: "List of values for deal parameters"
+        columns:
+          - name: id
+            description: "Id of parametr"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: field_key
+            description: "Deal parametr id (field key)"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: field_value_options
+            description: "List of possible values for field key"
+      - name: stages
+        description: "List of deal stages"
+        columns:
+          - name: stage_id
+            description: "Unique id of the stage"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: stage_name
+            description: "Name of the Stage"
+      - name: users
+        description: "List of company's crm users"
+        columns:
+          - name: id
+            description: "Unique ID of a user"
+            tests:
+              - not_null:
+                  severity: warn
+              - unique:
+                  severity: warn
+          - name: name
+            description: "Full name of a user"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: email
+            description: "Working e-mail of a user"
+            tests:
+              - not_null:
+                  severity: warn
+          - name: modified
+            description: "Date time (timestamp) when row was modified"
+            tests:
+              - not_null:
+                  severity: warn
